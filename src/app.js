@@ -1,11 +1,11 @@
 /* IMODSEN — carte de visite numérique
    Bilingue FR/EN, aucune dépendance.
-   Défaut strict : FR (sauf localStorage « imodsen-lang » ou ?lang=en). */
+   Défaut strict : EN (sauf localStorage « imodsen-lang » ou ?lang=fr). */
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'imodsen-lang';
-  var DEFAULT_LANG = 'fr';
+   var DEFAULT_LANG = 'en';
   var LANGS = ['fr', 'en'];
 
   function getDictionary() {
