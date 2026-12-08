@@ -1,0 +1,6 @@
+node_modules/
+assets/build/
+dist/
+print/
+.DS_Store
+*.log

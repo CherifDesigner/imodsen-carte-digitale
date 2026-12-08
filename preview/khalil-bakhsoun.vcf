@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:BAKHSOUN;Khalil;;;
+FN:Khalil BAKHSOUN
+ORG:IMODSEN;Imagerie Moderne du Sénégal
+TITLE:Président-Directeur Général
+TEL;TYPE=WORK,VOICE:+221772128332
+EMAIL;TYPE=WORK:directiongenerale.imodsen@gmail.com
+URL:https://www.imodsen.com/
+ADR;TYPE=WORK:;;Corniche Ouest, en face de la Maison de Senghor;Dakar;;;Sénégal
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/imodsen
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/imodsen_sn/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/company/complexe-m%C3%A9dical-imodsen
+NOTE:Carte de visite numérique — IMODSEN, Dakar
+END:VCARD

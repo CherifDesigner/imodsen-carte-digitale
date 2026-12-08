@@ -1,0 +1,53 @@
+{
+  "slug": "khalil-bakhsoun",
+  "name": "Khalil BAHSOUN",
+  "firstName": "Khalil",
+  "lastName": "BAHSOUN",
+  "photo": "photo.png",
+  "photoVcard": "photo-vcard-320.jpg",
+  "banner": "imodsen-facade.jpg",
+  "logo": "logo-512.png",
+  "company": {
+    "name": "IMODSEN",
+    "legalName": "Imagerie Moderne du Sénégal"
+  },
+  "title": {
+    "fr": "PDG IMODSEN",
+    "en": "CEO IMODSEN"
+  },
+  "titleShort": {
+    "fr": "PDG IMODSEN",
+    "en": "CEO IMODSEN"
+  },
+  "tagline": {
+    "fr": "Imagerie Moderne du Sénégal",
+    "en": "Modern Medical Imaging of Senegal"
+  },
+  "phone": {
+    "e164": "+221772128332",
+    "display": "+221 77 212 83 32"
+  },
+  "email": "directiongenerale.imodsen@gmail.com",
+  "website": "https://www.imodsen.com/",
+  "websiteDisplay": "imodsen.com",
+  "address": {
+    "short": {
+      "fr": "Dakar – Corniche Ouest, en face de la Maison de Senghor",
+      "en": "Dakar – Corniche Ouest, opposite Maison de Senghor"
+    },
+    "full": "Rue Léo Frobenius prolongée, Corniche Ouest, Dakar 5027, Sénégal"
+  },
+  "mapsUrl": "https://maps.app.goo.gl/sSR3vgZnQzh7dkkU9",
+  "socials": {
+    "facebook": "https://www.facebook.com/imodsen",
+    "instagram": "https://www.instagram.com/imodsen_sn/",
+    "linkedin": "https://www.linkedin.com/company/complexe-m%C3%A9dical-imodsen"
+  },
+  "vcfFilename": "Khalil-BAHSOUN.vcf",
+  "defaultLang": "fr",
+  "languages": ["fr", "en"],
+  "note": {
+    "fr": "PDG IMODSEN — Imagerie Moderne du Sénégal, Dakar.",
+    "en": "CEO IMODSEN — Modern Medical Imaging of Senegal, Dakar."
+  }
+}

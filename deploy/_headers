@@ -1,0 +1,84 @@
+# En-têtes Netlify — carte de visite IMODSEN.
+# Copier ce fichier dans dist/_headers lors du build.
+
+# ---------------------------------------------------------------------------
+# Sécurité globale (HTML, images, vCard, etc.)
+# Pas de CSP ici : la page peut utiliser des styles/scripts inline ; une CSP
+# mal calibrée casserait le HTML. Les en-têtes ci-dessous sont sûrs.
+# ---------------------------------------------------------------------------
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+# ---------------------------------------------------------------------------
+# Fiche contact : type MIME vCard explicite.
+# Netlify ne connaît pas toujours .vcf ; on force text/vcard en UTF-8.
+# Pas de Content-Disposition ici : elle écraserait le nom de fichier voulu
+# (`Khalil-BAKHSOUN.vcf`) fourni par l'attribut HTML `download`.
+# Le chemin explicite garantit le comportement même si le glob n'est pas
+# interprété comme prévu ; le glob couvre les autres profils éventuels.
+# ---------------------------------------------------------------------------
+/khalil-bakhsoun/contact.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/contact.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/*/contact.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Cache-Control: public, max-age=300
+
+# ---------------------------------------------------------------------------
+# Images et assets statiques : 7 jours.
+# Pas de `immutable` : les noms de fichiers ne sont pas hashés.
+# ---------------------------------------------------------------------------
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/assets/build/*
+  Cache-Control: public, max-age=604800
+
+# Le build copie aussi les assets dans /<slug>/assets/.
+/khalil-bakhsoun/assets/*
+  Cache-Control: public, max-age=604800
+
+/*/assets/*
+  Cache-Control: public, max-age=604800
+
+# QR codes générés par le build dans /qr/.
+/qr/*
+  Cache-Control: public, max-age=604800
+
+# Images éventuellement servies à la racine (favicon, aperçu social).
+/*.png
+  Cache-Control: public, max-age=604800
+
+/*.jpg
+  Cache-Control: public, max-age=604800
+
+/*.jpeg
+  Cache-Control: public, max-age=604800
+
+/*.svg
+  Cache-Control: public, max-age=604800
+
+/*.webp
+  Cache-Control: public, max-age=604800
+
+/*.ico
+  Cache-Control: public, max-age=604800
+
+# ---------------------------------------------------------------------------
+# HTML : toujours revalidé pour que les mises à jour de la carte soient vues.
+# Netlify applique déjà ce comportement par défaut ; on l'explicite sans
+# toucher au Content-Type.
+# ---------------------------------------------------------------------------
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate

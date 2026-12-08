@@ -1,0 +1,15 @@
+# Redirections Netlify — carte de visite IMODSEN.
+# Copier ce fichier dans dist/_redirects lors du build.
+
+# La racine mène à la carte publique. `!` force la règle même si un index.html
+# existe à la racine dans dist.
+/  /khalil-bakhsoun/  302!
+/index.html  /khalil-bakhsoun/  302!
+
+# Normalisation de l'URL sans slash final.
+/khalil-bakhsoun  /khalil-bakhsoun/  301
+
+# Fallback 404 propre. Netlify sert dist/404.html s'il existe ; sinon il
+# affiche sa page 404 par défaut. Aucune boucle : /404.html est une cible
+# directe, pas une réécriture de elle-même.
+/*  /404.html  404

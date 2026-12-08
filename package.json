@@ -1,0 +1,25 @@
+{
+  "name": "carte-visite-digitale",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carte de visite numérique IMODSEN — page statique bilingue, fiche contact vCard et QR code.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/optimize-images.js && node scripts/build.js",
+    "card:print": "npm run build && node scripts/create-print-card.js",
+    "preview": "node scripts/serve.js dist 4173",
+    "test": "node tests/contact.test.js",
+    "verify:qr": "node scripts/verify-qr.js",
+    "verify:print-card": "node scripts/verify-print-card.js"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6"
+  }
+}

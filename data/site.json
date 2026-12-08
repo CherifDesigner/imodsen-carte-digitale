@@ -1,0 +1,79 @@
+{
+  "baseUrl": "https://ceo-imodsen.netlify.app",
+  "defaultSlug": "khalil-bakhsoun",
+  "brand": {
+    "name": "IMODSEN",
+    "legalName": "Imagerie Moderne du Sénégal",
+    "website": "https://www.imodsen.com/",
+    "logo": "logo-512.png"
+  },
+  "theme": {
+    "navy": "#0A2540",
+    "navyDeep": "#071B33",
+    "blue": "#1D5A96",
+    "accent": "#0094BC",
+    "accentSoft": "#74C5D7",
+    "bg": "#EDF1F6",
+    "card": "#FFFFFF",
+    "text": "#16283D",
+    "muted": "#516173",
+    "line": "#E2E8F0",
+    "surface": "#F5F8FB",
+    "surfaceStrong": "#EDF3F9",
+    "focus": "#1D5A96"
+  },
+  "seo": {
+    "fr": {
+      "title": "Khalil BAHSOUN — PDG, IMODSEN | Carte de visite",
+      "description": "Contactez Khalil BAHSOUN, PDG d’IMODSEN, complexe médical de la Corniche Ouest à Dakar. Téléphone, e-mail, itinéraire et fiche contact à enregistrer."
+    },
+    "en": {
+      "title": "Khalil BAHSOUN — CEO, IMODSEN | Digital Business Card",
+      "description": "Contact Khalil BAHSOUN, CEO of IMODSEN, a medical complex on Dakar’s Corniche Ouest. Call, email, get directions, or save the contact card."
+    }
+  },
+  "ui": {
+    "fr": {
+      "saveContact": "Enregistrer le contact",
+      "saveHint": "Télécharge la fiche à ajouter à vos contacts",
+      "call": "Appeler",
+      "callAria": "Appeler Khalil BAHSOUN au +221 77 212 83 32",
+      "contactTitle": "Coordonnées",
+      "phoneLabel": "Téléphone",
+      "emailLabel": "E-mail",
+      "websiteLabel": "Site web",
+      "addressLabel": "Adresse",
+      "directions": "Itinéraire",
+      "socialTitle": "Réseaux sociaux",
+      "facebook": "IMODSEN sur Facebook",
+      "instagram": "IMODSEN sur Instagram",
+      "linkedin": "IMODSEN sur LinkedIn",
+      "footer": "© 2026 IMODSEN · Carte de visite numérique",
+      "langAria": "Changer de langue",
+      "photoAlt": "Portrait de Khalil BAHSOUN, PDG IMODSEN",
+      "logoAlt": "Logo IMODSEN, Imagerie Moderne du Sénégal",
+      "newTab": "ouvre un nouvel onglet"
+    },
+    "en": {
+      "saveContact": "Save contact",
+      "saveHint": "Download the card to add it to your contacts",
+      "call": "Call",
+      "callAria": "Call Khalil BAHSOUN at +221 77 212 83 32",
+      "contactTitle": "Contact details",
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
+      "websiteLabel": "Website",
+      "addressLabel": "Address",
+      "directions": "Directions",
+      "socialTitle": "Social media",
+      "facebook": "IMODSEN on Facebook",
+      "instagram": "IMODSEN on Instagram",
+      "linkedin": "IMODSEN on LinkedIn",
+      "footer": "© 2026 IMODSEN · Digital business card",
+      "langAria": "Change language",
+      "photoAlt": "Portrait of Khalil BAHSOUN, CEO IMODSEN",
+      "logoAlt": "IMODSEN logo, Modern Medical Imaging of Senegal",
+      "newTab": "opens in a new tab"
+    }
+  }
+}
