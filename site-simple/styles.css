@@ -1,0 +1,815 @@
+/* ============================================================
+   IMODSEN — Carte de visite numérique
+   1. Tokens        2. Reset         3. Page
+   4. Carte         5. Bandeau      6. Identité
+   7. Actions       8. Sections     9. Coordonnées
+   10. Réseaux     11. Footer      12. Mouvement
+   13. Responsive  14. Reduced motion
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --navy: #0A2540;
+  --navy-deep: #071B33;
+  --blue: #1D5A96;
+  --cyan: #0094BC;
+  --cyan-soft: #74C5D7;
+  --page: #EDF1F6;
+  --card: #FFFFFF;
+  --ink: #16283D;
+  --muted: #516173;
+  --line: #E2E8F0;
+  --surface: #F5F8FB;
+  --surface-strong: #EDF3F9;
+  --white: #FFFFFF;
+  --focus: #1D5A96;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --radius-card: 28px;
+  --shadow-card:
+    0 40px 80px -32px rgba(7, 27, 51, 0.36),
+    0 18px 36px -24px rgba(7, 27, 51, 0.28),
+    0 0 0 1px rgba(10, 37, 64, 0.04);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- 2. Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--page);
+  background-image:
+    radial-gradient(760px 540px at 88% -8%, rgba(0, 148, 188, 0.12), transparent 64%),
+    radial-gradient(660px 480px at -12% 104%, rgba(116, 197, 215, 0.16), transparent 62%),
+    radial-gradient(620px 460px at 54% 42%, rgba(255, 255, 255, 0.72), transparent 72%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(116, 197, 215, 0.35);
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 3. Page ---------- */
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding:
+    calc(clamp(20px, 5vw, 48px) + env(safe-area-inset-top, 0px))
+    16px
+    calc(clamp(20px, 5vw, 48px) + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- 4. Carte ---------- */
+.card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 440px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  animation: card-in 0.7s var(--ease) both;
+}
+
+/* ---------- 5. Bandeau ---------- */
+.card__banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 174px;
+  padding: 20px 22px 22px;
+  background: var(--navy);
+}
+
+.banner__image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.card__banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(100deg, rgba(7, 27, 51, 0.62), rgba(7, 27, 51, 0.28) 54%, rgba(7, 27, 51, 0.48)),
+    radial-gradient(300px 190px at 84% -25%, rgba(116, 197, 215, 0.42) 0%, rgba(0, 148, 188, 0.18) 45%, transparent 72%),
+    radial-gradient(220px 140px at 6% 128%, rgba(0, 148, 188, 0.24), transparent 74%);
+  pointer-events: none;
+}
+
+.card__banner::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(116, 197, 215, 0.55) 28%, rgba(0, 148, 188, 0.55) 72%, transparent);
+}
+
+.banner__row {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo-plate {
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  padding: 9px;
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 14px 28px -14px rgba(2, 12, 24, 0.72);
+}
+
+.logo-plate img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.lang {
+  display: inline-flex;
+  gap: 2px;
+  margin-top: 2px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lang__btn {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 11px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 44px;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
+}
+
+.lang__btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--white);
+}
+
+.lang__btn[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 2px 8px rgba(7, 27, 51, 0.28);
+}
+
+.lang__btn:focus-visible {
+  outline-color: var(--cyan-soft);
+  outline-offset: 2px;
+}
+
+/* ---------- 6. Identité ---------- */
+.identity {
+  position: relative;
+  z-index: 2;
+  margin-top: -50px;
+  padding: 0 22px;
+  text-align: center;
+  animation: rise 0.55s 0.06s var(--ease) both;
+}
+
+.photo {
+  width: 138px;
+  height: 138px;
+  margin: 0 auto;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow:
+    0 22px 38px -22px rgba(7, 27, 51, 0.58),
+    0 0 0 1px rgba(0, 148, 188, 0.45);
+}
+
+.photo img {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+.identity__name {
+  margin-top: 18px;
+  color: var(--navy-deep);
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.identity__role {
+  margin-top: 9px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.identity__company {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  line-height: 1.3;
+}
+
+.identity__tagline {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.identity__rule {
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin: 16px auto 0;
+  border-radius: 2px;
+  background: var(--cyan);
+}
+
+/* ---------- 7. Actions ---------- */
+.card__body {
+  padding: 0 22px 26px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  animation: rise 0.55s 0.13s var(--ease) both;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+  transition: transform 0.18s var(--ease), background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease), color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
+}
+
+.btn--primary {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 9px;
+  padding: 0 14px;
+  background: var(--navy);
+  color: var(--white);
+  white-space: nowrap;
+  box-shadow:
+    0 14px 26px -16px rgba(10, 37, 64, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.btn--primary svg {
+  width: 19px;
+  height: 19px;
+  color: var(--cyan-soft);
+}
+
+.btn--primary:hover {
+  background: var(--navy-deep);
+  box-shadow: 0 18px 30px -16px rgba(7, 27, 51, 0.72);
+  transform: translateY(-1px);
+}
+
+.btn--primary:active {
+  transform: translateY(0) scale(0.995);
+}
+
+.btn--call {
+  flex: 0 0 52px;
+  width: 52px;
+  border: 1px solid #D7E0EA;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 8px 18px -14px rgba(10, 37, 64, 0.4);
+}
+
+.btn--call svg {
+  width: 21px;
+  height: 21px;
+}
+
+.btn--call:hover {
+  border-color: #BFD2E0;
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+.btn--call:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-align: center;
+  animation: rise 0.55s 0.18s var(--ease) both;
+}
+
+.hint__dot {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+/* ---------- 8. Sections ---------- */
+.section {
+  margin-top: 26px;
+}
+
+.section--contact {
+  animation: rise 0.55s 0.22s var(--ease) both;
+}
+
+.section--social {
+  animation: rise 0.55s 0.28s var(--ease) both;
+}
+
+.section__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.section__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.section__title::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+.section__line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- 9. Coordonnées ---------- */
+.contact-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 11px 13px;
+  transition: background-color 0.18s var(--ease);
+}
+
+.contact-row + .contact-row {
+  border-top: 1px solid var(--line);
+}
+
+.contact-row:focus-visible {
+  border-radius: 0;
+  outline-offset: -3px;
+}
+
+.icon-tile {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface-strong);
+  color: var(--blue);
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+
+.icon-tile svg {
+  width: 19px;
+  height: 19px;
+}
+
+.contact-row__body {
+  min-width: 0;
+}
+
+.contact-row__label {
+  display: block;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.contact-row__value {
+  display: block;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.contact-row__value--email {
+  font-size: 12.5px;
+  letter-spacing: -0.005em;
+}
+
+.row-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.row-cta svg {
+  width: 12px;
+  height: 12px;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: #9AAABD;
+  transition: color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.contact-row:focus-visible .icon-tile {
+  background: var(--navy);
+  color: var(--white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-row:hover {
+    background: #F7FAFD;
+  }
+
+  .contact-row:hover .icon-tile {
+    background: var(--navy);
+    color: var(--white);
+    transform: translateY(-1px);
+  }
+
+  .contact-row:hover .chevron {
+    color: var(--blue);
+    transform: translateX(2px);
+  }
+
+  .contact-row:hover .row-cta {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.contact-row:active {
+  background: #F1F6FB;
+}
+
+/* ---------- 10. Réseaux ---------- */
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.social__link {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease),
+    color 0.2s var(--ease), transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.social__link svg {
+  width: 21px;
+  height: 21px;
+}
+
+.social__link:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social__link:hover {
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px -14px rgba(7, 27, 51, 0.55);
+  }
+
+  .social__link[data-network="facebook"]:hover {
+    border-color: #1877F2;
+    background: #1877F2;
+  }
+
+  .social__link[data-network="instagram"]:hover {
+    border-color: transparent;
+    background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%);
+  }
+
+  .social__link[data-network="linkedin"]:hover {
+    border-color: #0A66C2;
+    background: #0A66C2;
+  }
+}
+
+/* ---------- 11. Footer ---------- */
+.card__footer {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+  animation: rise 0.55s 0.34s var(--ease) both;
+}
+
+/* ---------- 12. Mouvement ---------- */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 13. Responsive ---------- */
+@media (max-width: 420px) {
+  .page {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .card__banner {
+    padding: 18px 18px 20px;
+  }
+
+  .identity {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .card__body {
+    padding-right: 18px;
+    padding-bottom: 22px;
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .page {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .card {
+    border-radius: 24px;
+  }
+
+  .card__banner {
+    padding: 16px 16px 18px;
+  }
+
+  .identity {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .card__body {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .btn {
+    min-height: 50px;
+  }
+
+  .btn--primary {
+    gap: 8px;
+    padding: 0 11px;
+    font-size: 13px;
+  }
+
+  .btn--primary svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .btn--call {
+    flex-basis: 50px;
+    width: 50px;
+  }
+
+  .contact-row {
+    grid-template-columns: 38px minmax(0, 1fr) 15px;
+    gap: 10px;
+    padding: 10px 11px;
+  }
+
+  .icon-tile {
+    width: 38px;
+    height: 38px;
+  }
+
+  .social {
+    gap: 12px;
+  }
+}
+
+/* Photo et plaque logo côte à côte : sous 375px, on dégage le portrait
+   sous le logo pour éviter tout chevauchement. */
+@media (max-width: 374px) {
+  .card__banner {
+    padding-bottom: 56px;
+  }
+
+  .identity {
+    margin-top: -48px;
+  }
+}
+
+/* ---------- 14. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .identity,
+  .actions,
+  .hint,
+  .section--contact,
+  .section--social,
+  .card__footer {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
